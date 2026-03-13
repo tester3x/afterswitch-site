@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AfterSwitch — Your Phone Settings, Backed Up and Restorable</title>
   <meta name="description" content="AfterSwitch captures every setting on your Android phone and restores them when you switch phones, factory reset, or just need to undo changes.">
+  <link rel="icon" type="image/png" href="icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -38,13 +39,26 @@
       padding: 80px 24px 60px;
     }
 
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+    }
+
     .logo-text {
       font-size: 56px;
       font-weight: 800;
       color: #fff;
       letter-spacing: -1px;
-      position: relative;
-      z-index: 1;
     }
 
     .logo-text span {
@@ -325,6 +339,8 @@
     /* Mobile */
     @media (max-width: 600px) {
       .logo-text { font-size: 40px; }
+      .logo-icon { width: 48px; height: 48px; border-radius: 10px; }
+      .logo-row { gap: 12px; }
       .tagline { font-size: 17px; }
       .problem-section h2,
       .how-it-works h2,
@@ -339,7 +355,10 @@
 
   <header>
     <div class="hero-glow"></div>
-    <div class="logo-text">After<span>Switch</span></div>
+    <div class="logo-row">
+      <img src="icon.png" alt="AfterSwitch" class="logo-icon">
+      <div class="logo-text">After<span>Switch</span></div>
+    </div>
     <p class="tagline">Your phone settings, backed up and restorable. Every setting. Every time.</p>
     <div class="cta-row">
       <a href="#" class="btn-primary">
