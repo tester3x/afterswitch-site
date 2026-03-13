@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — AfterSwitch</title>
+  <meta name="description" content="AfterSwitch privacy policy. How we handle your data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b1020;
+      color: #d7def0;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #e6b800;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 40px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .effective-date {
+      color: #4a5a7a;
+      font-size: 14px;
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 40px;
+      margin-bottom: 12px;
+    }
+
+    p, li {
+      font-size: 16px;
+      color: #8090b0;
+      margin-bottom: 16px;
+    }
+
+    ul {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    li { margin-bottom: 8px; }
+
+    strong { color: #c5cde0; }
+
+    a { color: #e6b800; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid #1e2a48;
+      color: #4a5a7a;
+      font-size: 14px;
+    }
+
+    footer a { color: #e6b800; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      .container { padding: 40px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; Back to AfterSwitch</a>
+
+    <h1>Privacy Policy</h1>
+    <p class="effective-date">Effective date: March 12, 2026</p>
+
+    <p>AfterSwitch ("the App") is built and maintained by WellBuilt. This policy explains what data the App collects, how it's used, and your choices.</p>
+
+    <h2>What We Collect</h2>
+    <p>The App reads device settings from your Android phone. This includes:</p>
+    <ul>
+      <li><strong>System, Secure, and Global settings</strong> — key-value pairs from Android's Settings providers (display brightness, keyboard preferences, navigation mode, accessibility options, etc.)</li>
+      <li><strong>Device info</strong> — manufacturer, model, Android version, SDK level, security patch date, One UI version (Samsung devices)</li>
+      <li><strong>Installed apps</strong> — package names, app labels, version numbers, and whether the app is a system app</li>
+      <li><strong>Default apps</strong> — which apps are set as your default browser, keyboard, launcher, SMS, dialer, and camera</li>
+    </ul>
+    <p>This data is collected <strong>only when you tap the Scan button</strong>. The App does not scan your device in the background.</p>
+
+    <h2>What We Do NOT Collect</h2>
+    <ul>
+      <li>No passwords, PINs, or biometric data</li>
+      <li>No contacts, messages, call logs, or photos</li>
+      <li>No location data</li>
+      <li>No browsing history</li>
+      <li>No advertising IDs or tracking identifiers</li>
+      <li>No analytics or crash reporting (no third-party SDKs)</li>
+    </ul>
+
+    <h2>How Data Is Stored</h2>
+    <p><strong>On your device:</strong> Your settings profile is stored locally using AsyncStorage. It stays on your phone and is not transmitted unless you choose to export or save to the cloud.</p>
+    <p><strong>Cloud backup (optional):</strong> If you save your profile to the cloud, it is stored in Firebase Firestore under your Google account. Only you can access your saved profiles. We do not share, sell, or analyze your profile data.</p>
+    <p><strong>JSON export (optional):</strong> You can export your profile as a JSON file and share it however you like (email, Google Drive, Bluetooth, etc.). Once exported, the file is under your control.</p>
+
+    <h2>QUERY_ALL_PACKAGES Permission</h2>
+    <p>The App uses the <code>QUERY_ALL_PACKAGES</code> permission to read the list of installed apps on your device. This is required by Android 11+ to enumerate installed packages. The app list is included in your settings profile so you can see which apps are missing when setting up a new phone. This data is never sent to any server without your explicit action (cloud save or JSON export).</p>
+
+    <h2>WRITE_SETTINGS Permission</h2>
+    <p>The App requests <code>WRITE_SETTINGS</code> to restore System-level settings (screen timeout, font size, etc.) when you use the Restore feature. This permission is granted through Android's standard permission dialog. No settings are changed without your explicit confirmation.</p>
+
+    <h2>ADB Permission (Optional)</h2>
+    <p>For full auto-restore of Secure and Global settings, the companion desktop app can grant <code>WRITE_SECURE_SETTINGS</code> via ADB. This is entirely optional and requires you to physically connect your phone to a computer. Without this, the App provides guided restore with deep links to the relevant settings screens.</p>
+
+    <h2>Data Sharing</h2>
+    <p>We do not sell, rent, or share your data with anyone. Period. No third-party analytics, no ad networks, no data brokers.</p>
+
+    <h2>Data Deletion</h2>
+    <p>You can delete your local profile by clearing the app's data or uninstalling it. Cloud-saved profiles can be deleted from within the App on the Cloud tab. When you delete a cloud profile, it is permanently removed from our servers.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>The App is not directed at children under 13. We do not knowingly collect data from children.</p>
+
+    <h2>Changes to This Policy</h2>
+    <p>If we update this policy, we'll post the new version here with an updated effective date. Continued use of the App after changes constitutes acceptance.</p>
+
+    <h2>Contact</h2>
+    <p>Questions? Reach out at <a href="mailto:support@wellbuiltsuite.com">support@wellbuiltsuite.com</a>.</p>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 AfterSwitch. Built by <a href="https://wellbuiltsuite.com">WellBuilt</a>.</p>
+  </footer>
+
+</body>
+</html>

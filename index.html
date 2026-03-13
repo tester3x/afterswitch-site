@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfterSwitch — Your Phone Settings, Backed Up and Restorable</title>
+  <meta name="description" content="AfterSwitch captures every setting on your Android phone and restores them when you switch phones, factory reset, or just need to undo changes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b1020;
+      color: #d7def0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle gradient glow behind hero */
+    .hero-glow {
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(230, 184, 0, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      text-align: center;
+      padding: 80px 24px 60px;
+    }
+
+    .logo-text {
+      font-size: 56px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-text span {
+      color: #e6b800;
+    }
+
+    .tagline {
+      font-size: 20px;
+      color: #8090b0;
+      margin-top: 16px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-row {
+      margin-top: 36px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #e6b800;
+      color: #0b1020;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(230, 184, 0, 0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #16213a;
+      color: #c5cde0;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid #2e3853;
+      transition: border-color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: #e6b800;
+      color: #e6b800;
+    }
+
+    /* Problem / Solution */
+    .problem-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .problem-section h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .problem-section h2 span {
+      color: #e6b800;
+    }
+
+    .problem-section p {
+      font-size: 18px;
+      color: #8090b0;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Features grid */
+    .features {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: #111830;
+      border: 1px solid #1e2a48;
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: #e6b800;
+    }
+
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: #8090b0;
+      line-height: 1.5;
+    }
+
+    /* How it works */
+    .how-it-works {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .how-it-works h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 48px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      text-align: left;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 72px;
+      bottom: 0;
+      width: 2px;
+      background: #1e2a48;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1a2340;
+      border: 2px solid #e6b800;
+      color: #e6b800;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-content h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 15px;
+      color: #8090b0;
+    }
+
+    /* Use cases */
+    .use-cases {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .use-cases h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 32px;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .case-card {
+      background: #111830;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #1e2a48;
+    }
+
+    .case-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e6b800;
+      margin-bottom: 8px;
+    }
+
+    .case-card p {
+      font-size: 14px;
+      color: #8090b0;
+    }
+
+    /* CTA bottom */
+    .cta-bottom {
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .cta-bottom h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .cta-bottom p {
+      font-size: 18px;
+      color: #8090b0;
+      margin-bottom: 32px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid #1e2a48;
+      color: #4a5a7a;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #e6b800;
+      text-decoration: none;
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .logo-text { font-size: 40px; }
+      .tagline { font-size: 17px; }
+      .problem-section h2,
+      .how-it-works h2,
+      .use-cases h2 { font-size: 26px; }
+      .cta-bottom h2 { font-size: 28px; }
+      header { padding: 60px 20px 40px; }
+      .features { padding: 20px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero-glow"></div>
+    <div class="logo-text">After<span>Switch</span></div>
+    <p class="tagline">Your phone settings, backed up and restorable. Every setting. Every time.</p>
+    <div class="cta-row">
+      <a href="#" class="btn-primary">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.609 22.186a.996.996 0 01-.609-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-1.4l2.834 1.637a1 1 0 010 1.732l-2.834 1.637-2.532-2.532 2.532-2.474zM5.864 2.658L16.801 8.99l-2.302 2.302-8.635-8.634z"/></svg>
+        Get on Google Play
+      </a>
+      <a href="https://github.com/tester3x/AfterSwitch" class="btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        View Source
+      </a>
+    </div>
+  </header>
+
+  <section class="problem-section">
+    <h2>Smart Switch misses <span>the settings that matter most</span></h2>
+    <p>Samsung Smart Switch copies your apps and photos. But your keyboard shortcuts, navigation gestures, accessibility configs, display settings? Gone. AfterSwitch captures everything Smart Switch skips.</p>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <span class="feature-icon">&#x1F50D;</span>
+      <h3>Deep Settings Scan</h3>
+      <p>Reads every System, Secure, and Global setting on your phone. Keyboard, display, sound, navigation, accessibility, Samsung-specific options — all of it.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#x2601;</span>
+      <h3>Cloud Backup</h3>
+      <p>Save your settings profile to the cloud with your Google account. No computer needed. Access your profile from any device, anytime.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#x1F504;</span>
+      <h3>One-Tap Restore</h3>
+      <p>See every difference between your old and new phone. Auto-restore what's possible, guided walkthrough for the rest. Deep links straight to the right settings screen.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#x1F4F1;</span>
+      <h3>App Inventory</h3>
+      <p>Know exactly which apps you had installed. Missing an app on your new phone? One tap opens the Play Store to reinstall it.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#x1F4CA;</span>
+      <h3>Smart Comparison</h3>
+      <p>Side-by-side diff of every setting, grouped by category. Display, Sound, Keyboard, Connectivity, Battery, Accessibility, Security — nothing hidden.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#x1F512;</span>
+      <h3>Full Power Mode</h3>
+      <p>Connect to a computer for one ADB command and unlock auto-restore of even the deepest system settings. No root required.</p>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Scan your phone</h3>
+          <p>Open AfterSwitch and tap Scan. Captures hundreds of settings in seconds.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Save to the cloud</h3>
+          <p>One tap backs up your profile to your Google account. Done.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Set up your new phone</h3>
+          <p>Install AfterSwitch, sign in, load your profile. See every difference.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Restore everything</h3>
+          <p>Auto-fix what's possible. Guided walkthrough for the rest — deep links to the exact settings screen with old vs new values shown.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="use-cases">
+    <h2>When You Need AfterSwitch</h2>
+    <div class="cases-grid">
+      <div class="case-card">
+        <h4>New Phone</h4>
+        <p>Smart Switch copied your apps but your keyboard feels wrong, navigation is different, and your display settings are gone.</p>
+      </div>
+      <div class="case-card">
+        <h4>Factory Reset</h4>
+        <p>Had to reset your phone. Now you can't remember how you had everything set up. AfterSwitch remembers for you.</p>
+      </div>
+      <div class="case-card">
+        <h4>Undo Changes</h4>
+        <p>Messed with settings and can't get back to how things were. Load your last saved profile and restore the difference.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-bottom">
+    <h2>Never lose your settings again.</h2>
+    <p>Free. No ads. Open source.</p>
+    <a href="#" class="btn-primary">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.609 22.186a.996.996 0 01-.609-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-1.4l2.834 1.637a1 1 0 010 1.732l-2.834 1.637-2.532-2.532 2.532-2.474zM5.864 2.658L16.801 8.99l-2.302 2.302-8.635-8.634z"/></svg>
+      Get on Google Play
+    </a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 AfterSwitch. Built by <a href="https://wellbuiltsuite.com">WellBuilt</a>. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+</body>
+</html>
